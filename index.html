@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lời Chúc 20/10 Đặc Biệt từ Trương Thị Bích Ngọc</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fce4ec; /* Hồng pastel */
+            color: #311b92; /* Tím đậm */
+            text-align: center;
+            padding: 50px 20px;
+            margin: 0;
+            line-height: 1.6;
+            overflow: hidden; /* Ngăn cuộn trang nếu hoa rơi ra ngoài */
+            position: relative; /* Quan trọng cho vị trí của hoa */
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+            margin: 40px auto;
+            animation: fadeIn 2s ease-in-out;
+            position: relative; /* Đảm bảo nội dung không bị che bởi hoa */
+            z-index: 1; /* Đảm bảo nội dung nằm trên lớp hoa */
+        }
+        h1 {
+            color: #d81b60; /* Hồng rực rỡ */
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .message {
+            font-size: 1.2em;
+            margin: 20px 0;
+            color: #5e35b1; /* Tím nhạt */
+        }
+        .signature {
+            margin-top: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #d81b60;
+            border-top: 2px solid #f8bbd0;
+            padding-top: 15px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CSS cho hiệu ứng hoa rơi */
+        .petal {
+            position: absolute;
+            background-color: #ffb6c1; /* Màu hồng cánh sen nhạt */
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: fall linear infinite; /* Animation rơi xuống */
+            pointer-events: none; /* Không ngăn click vào nội dung bên dưới */
+            z-index: 0; /* Đảm bảo hoa nằm dưới nội dung */
+        }
+
+        /* Keyframes cho hiệu ứng rơi */
+        @keyframes fall {
+            0% { transform: translate(0, -10px) rotateZ(0deg); opacity: 0.8; }
+            100% { transform: translate(0, 100vh) rotateZ(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ CHÚC MỪNG NGÀY PHỤ NỮ VIỆT NAM 20/10 ✨</h1>
+        <p class="message">
+            Gửi tới **Hai người bạn** của tôi!
+        </p>
+        
+        <p class="message" style="font-weight: 600;">
+            Chúc các bạn luôn rạng rỡ, xinh đẹp, và mạnh mẽ để "Code" nên những điều tuyệt vời nhất cho cuộc đời mình.<br>
+            Hãy nhớ, tình bạn của chúng ta là một **'Feature' (tính năng)** tuyệt vời, không bao giờ cần **'Debug' (gỡ lỗi)** nhé!
+        </p>
+        
+        <p class="message">
+            Mong các bạn có một ngày 20/10 thật vui vẻ, ấm áp và luôn được yêu thương.
+        </p>
+
+        <p class="signature">
+            — Trương Thị Bích Ngọc
+        </p>
+    </div>
+
+    <script>
+        // JavaScript cho hiệu ứng hoa rơi
+        document.addEventListener('DOMContentLoaded', function() {
+            const body = document.body;
+            const numPetals = 50; // Số lượng cánh hoa
+
+            function createPetal() {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                petal.style.left = Math.random() * window.innerWidth + 'px'; // Vị trí xuất phát ngẫu nhiên
+                petal.style.animationDuration = Math.random() * 5 + 5 + 's'; // Thời gian rơi ngẫu nhiên (5-10s)
+                petal.style.animationDelay = Math.random() * 5 + 's'; // Độ trễ xuất hiện ngẫu nhiên
+                body.appendChild(petal);
+
+                // Xóa cánh hoa sau khi rơi để không làm nặng trang
+                petal.addEventListener('animationend', () => {
+                    petal.remove();
+                    createPetal(); // Tạo cánh hoa mới để duy trì số lượng
+                });
+            }
+
+            for (let i = 0; i < numPetals; i++) {
+                createPetal();
+            }
+        });
+    </script>
+</body>
+</html>
